@@ -9,9 +9,13 @@
     :root {
       --bg: #f4f5f7;
       --surface: #ffffff;
-      --text: #0f172a;
+      --text: #1e293b;
       --border: #cbd5e1;
-      --aka-ink: #ff2a2a;
+      --accent: #ef4444;
+      --hl-yellow: #fef08a;
+      --hl-green: #bbf7d0;
+      --hl-blue: #bfdbfe;
+      --hl-pink: #ff4d6d;
     }
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
@@ -82,8 +86,8 @@
     main {
       flex: 1;
       overflow-y: auto;
-      padding: 24px 20px 120px 20px;
-      max-width: 980px;
+      padding: 24px 20px 110px 20px;
+      max-width: 960px;
       width: 100%;
       margin: 0 auto;
       display: flex;
@@ -101,7 +105,7 @@
     }
 
     .note-card {
-      background: #ffffff;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 18px;
@@ -134,10 +138,9 @@
     .editable-area {
       min-height: 80px;
       outline: none;
-      line-height: 1.7;
-      font-size: 1.05rem;
+      line-height: 1.65;
+      font-size: 1rem;
       white-space: pre-wrap;
-      color: #000000;
     }
 
     .editable-area:empty::before {
@@ -146,7 +149,6 @@
       pointer-events: none;
     }
 
-    /* Modo Pregunta / Respuesta (2 columnas) */
     .qa-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -157,7 +159,7 @@
       border: 1px solid #e2e8f0;
       border-radius: 8px;
       padding: 12px;
-      background: #ffffff;
+      background: #f8fafc;
     }
 
     .qa-label {
@@ -171,60 +173,21 @@
     }
 
     .qa-answer {
-      color: #ff2a2a;
+      color: #ff1e1e;
       font-weight: 600;
     }
 
-    /* Contenedor de PDF interactivo */
-    .pdf-page-wrapper {
-      position: relative;
-      margin: 12px auto;
-      border: 1px solid #e2e8f0;
-      border-radius: 6px;
-      overflow: hidden;
-      background: #ffffff;
-      width: fit-content;
-      max-width: 100%;
-    }
-
-    .pdf-canvas {
-      display: block;
-      max-width: 100%;
-      height: auto;
-      transition: filter 0.2s ease;
-    }
-
-    .pdf-red-ink .pdf-canvas {
-      filter: sepia(100%) hue-rotate(-50deg) saturate(650%) contrast(1.15);
-    }
-
-    .pdf-text-layer {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      line-height: 1;
-      user-select: text;
-    }
-
-    .pdf-text-layer span {
-      color: transparent;
-      position: absolute;
-      white-space: pre;
-      cursor: text;
-      transform-origin: 0% 0%;
-    }
-
-    .pdf-text-layer span::selection {
-      background: rgba(255, 42, 42, 0.35);
-    }
-
-    .note-card img {
+    .note-card img, .pdf-canvas {
       max-width: 100%;
       height: auto;
       border-radius: 8px;
       display: block;
       margin: 8px auto;
       border: 1px solid #e2e8f0;
+    }
+
+    .pdf-red-ink .pdf-canvas {
+      filter: sepia(100%) hue-rotate(-50deg) saturate(650%) contrast(1.15);
     }
 
     /* Barra flotante inferior */
@@ -239,8 +202,8 @@
       border-radius: 16px;
       display: flex;
       align-items: center;
-      gap: 12px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.28);
+      gap: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
       z-index: 50;
       flex-wrap: wrap;
       justify-content: center;
@@ -250,37 +213,34 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      padding-right: 12px;
+      padding-right: 10px;
       border-right: 1px solid #334155;
     }
     .tool-group:last-child { border-right: none; padding-right: 0; }
 
-    /* Botones de Bolígrafo */
     .pen-btn {
       background: #334155;
       border: 2px solid transparent;
       color: #f8fafc;
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 8px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
     }
     .pen-btn.active-black {
       background: #0f172a;
       border-color: #94a3b8;
-      box-shadow: 0 0 0 2px rgba(255,255,255,0.25);
     }
     .pen-btn.active-red {
       background: #7f1d1d;
-      border-color: #ff2a2a;
+      border-color: #ff1e1e;
       color: #fecaca;
-      box-shadow: 0 0 0 2px rgba(255, 42, 42, 0.45);
     }
 
     .color-dot {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       border: 2px solid rgba(255,255,255,0.4);
       padding: 0;
@@ -296,52 +256,48 @@
     .btn-dark:hover { background: #475569; }
 
     .btn-red-sheet {
-      background: #ef4444;
-      border: 1px solid #fca5a5;
+      background: #dc2626;
+      border: 1px solid #f87171;
       color: white;
     }
     .btn-red-sheet.active {
-      background: #b91c1c;
+      background: #991b1b;
       box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.5);
     }
 
-    /* TARJETA ROJA FLOTANTE VISIBLE Y FUNCIONAL */
+    /* TARJETA ROJA JAPONESA ORIGINAL (INTACTA) */
     #akaSheet {
       position: fixed;
-      top: 130px;
+      top: 140px;
       left: 50%;
       transform: translateX(-50%);
-      width: 440px;
+      width: 420px;
       height: 240px;
-      /* Lámina roja translúcida real: deja ver el texto negro y camufla el texto rojo */
-      background: rgba(255, 42, 42, 0.86);
-      backdrop-filter: saturate(180%) contrast(105%);
+      background: rgba(235, 15, 35, 0.88);
+      mix-blend-mode: multiply;
       border: 3px solid #b91c1c;
       border-radius: 12px;
-      box-shadow: 0 14px 32px rgba(185, 28, 28, 0.35);
-      z-index: 9999;
+      box-shadow: 0 12px 30px rgba(185, 28, 28, 0.35);
+      z-index: 100;
       display: none;
       cursor: grab;
       resize: both;
       overflow: hidden;
-    }
-
-    #akaSheet.active-sheet {
-      display: block !important;
+      backdrop-filter: contrast(1.15);
     }
 
     #akaSheet:active { cursor: grabbing; }
 
-    /* Modo opaco sólido (100% bloqueado) */
     #akaSheet.opaque-mode {
-      background: rgb(225, 29, 45);
+      mix-blend-mode: normal;
+      background: rgba(220, 20, 35, 0.97);
     }
 
     .sheet-bar {
-      background: #991b1b;
+      background: rgba(127, 29, 29, 0.85);
       color: white;
       font-size: 0.72rem;
-      padding: 5px 10px;
+      padding: 4px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -349,9 +305,9 @@
     }
 
     .sheet-controls button {
-      padding: 2px 7px;
+      padding: 2px 6px;
       font-size: 0.7rem;
-      background: rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.2);
       border: none;
       color: white;
     }
@@ -362,12 +318,12 @@
   <header>
     <div class="brand">
       🟥 Aka-Sheet Studio
-      <span class="session-badge">● Sesión activa</span>
+      <span class="session-badge">● Sesión activa en memoria</span>
     </div>
 
     <div class="top-actions">
-      <button type="button" onclick="addTextNote()">+ Nota de Texto</button>
-      <button type="button" onclick="addQANote()">+ Pregunta | Respuesta</button>
+      <button onclick="addTextNote()">+ Nota de Texto</button>
+      <button onclick="addQANote()">+ Pregunta | Respuesta</button>
       
       <label class="file-btn">
         🖼️ Subir Imagen
@@ -379,7 +335,7 @@
         <input type="file" accept="application/pdf" onchange="handlePDF(event)">
       </label>
 
-      <button type="button" onclick="clearSession()" style="color:#dc2626;">Limpiar Sesión</button>
+      <button onclick="clearSession()" style="color:#dc2626;">Limpiar Sesión</button>
     </div>
   </header>
 
@@ -387,46 +343,46 @@
     <div class="empty-state" id="emptyState">
       <h3>Tu sesión de estudio está abierta</h3>
       <p>Agrega notas de texto, bloques de <b>Pregunta | Respuesta</b>, o carga <b>imágenes y PDFs</b> directo desde tu computador.</p>
-      <p style="font-size:0.85rem;">✍️ Usa el selector de <b>Bolígrafo Negro ⚫ / Rojo 🔴</b> abajo para elegir con qué color escribir en cualquier nota o pregunta.</p>
+      <p style="font-size:0.85rem;">💡 Tip: Elige <b>⚫ Negro</b> o <b>🔴 Rojo</b> abajo para escribir o cambia a modo <b>Sólido</b> en la Tarjeta Roja para tapar lo que quieras.</p>
     </div>
   </main>
 
+  <!-- Tarjeta Roja Flotante (Original) -->
   <div id="akaSheet">
     <div class="sheet-bar" id="akaHeader">
-      <span>🟥 Tarjeta Roja (Arrastra o estira ↘)</span>
+      <span>🟥 Tarjeta Roja (Arrastra o estira desde la esquina ↘)</span>
       <div class="sheet-controls">
-        <button type="button" onclick="toggleSheetMode()" title="Cambiar entre lámina translúcida y bloque sólido">Filtro / Sólido</button>
-        <button type="button" onclick="toggleAkaSheet()">✕</button>
+        <button onclick="toggleSheetMode()" title="Cambiar entre filtro óptico y bloqueo sólido">Filtro / Sólido</button>
+        <button onclick="toggleAkaSheet()">✕</button>
       </div>
     </div>
   </div>
 
-  <!-- Barra inferior -->
+  <!-- Barra inferior fija -->
   <div class="bottom-toolbar">
     <div class="tool-group">
-      <span style="font-size:0.78rem; color:#94a3b8;">Escribir en:</span>
-      <button type="button" id="penBlackBtn" class="pen-btn active-black" onmousedown="setPenColor(event, '#000000')">⚫ Negro</button>
-      <button type="button" id="penRedBtn" class="pen-btn" onmousedown="setPenColor(event, '#ff2a2a')">🔴 Rojo</button>
+      <span style="font-size:0.78rem; color:#94a3b8;">Escribir:</span>
+      <button id="penBlackBtn" class="pen-btn active-black" onmousedown="setPenColor('#1e293b')">⚫ Negro</button>
+      <button id="penRedBtn" class="pen-btn" onmousedown="setPenColor('#ff1e1e')">🔴 Rojo</button>
     </div>
 
     <div class="tool-group">
       <span style="font-size:0.78rem; color:#94a3b8;">Subrayar:</span>
-      <button type="button" class="color-dot" style="background:#fef08a;" title="Amarillo" onmousedown="highlightText(event, '#fef08a')"></button>
-      <button type="button" class="color-dot" style="background:#bbf7d0;" title="Verde" onmousedown="highlightText(event, '#bbf7d0')"></button>
-      <button type="button" class="color-dot" style="background:#bfdbfe;" title="Azul" onmousedown="highlightText(event, '#bfdbfe')"></button>
-      <button type="button" class="color-dot" style="background:#fbcfe8;" title="Rosa" onmousedown="highlightText(event, '#fbcfe8')"></button>
-      <button type="button" class="btn-dark" style="padding:4px 8px; font-size:0.75rem;" onmousedown="clearHighlight(event)">Quitar</button>
+      <button class="color-dot" style="background:#fef08a;" title="Amarillo" onmousedown="highlightText('#fef08a')"></button>
+      <button class="color-dot" style="background:#bbf7d0;" title="Verde" onmousedown="highlightText('#bbf7d0')"></button>
+      <button class="color-dot" style="background:#bfdbfe;" title="Azul" onmousedown="highlightText('#bfdbfe')"></button>
+      <button class="color-dot" style="background:#ff4d6d;" title="Rosa" onmousedown="highlightText('#ff4d6d')"></button>
+      <button class="btn-dark" style="padding:4px 8px; font-size:0.75rem;" onmousedown="clearHighlight()">Quitar</button>
     </div>
 
     <div class="tool-group">
-      <button type="button" class="btn-red-sheet" id="toggleSheetBtn" onclick="toggleAkaSheet()">🟥 Tarjeta Roja</button>
+      <button class="btn-dark" onclick="addQANote()">➕ Pregunta / Respuesta</button>
+      <button class="btn-red-sheet" id="toggleSheetBtn" onclick="toggleAkaSheet()">🟥 Tarjeta Roja</button>
     </div>
   </div>
 
   <script>
-    if (window.pdfjsLib) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    }
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
     const workspace = document.getElementById('workspace');
     const emptyState = document.getElementById('emptyState');
@@ -435,38 +391,17 @@
     const penBlackBtn = document.getElementById('penBlackBtn');
     const penRedBtn = document.getElementById('penRedBtn');
 
-    let currentPenColor = '#000000';
+    let currentPenColor = '#1e293b';
 
     function hideEmptyState() {
       if (emptyState) emptyState.style.display = 'none';
     }
 
-    function setPenColor(e, color) {
-      if (e) e.preventDefault();
+    function setPenColor(color) {
+      if (event) event.preventDefault();
       currentPenColor = color;
-
-      penBlackBtn.classList.toggle('active-black', color === '#000000');
-      penRedBtn.classList.toggle('active-red', color === '#ff2a2a');
-
-      const selection = window.getSelection();
-      const anchorNode = selection?.anchorNode;
-      const pdfSpan = anchorNode?.parentElement?.closest('.pdf-text-layer span');
-      if (pdfSpan && !selection.isCollapsed) {
-        document.querySelectorAll('.pdf-text-layer span').forEach(s => {
-          if (selection.containsNode(s, true)) {
-            if (color === '#ff2a2a') {
-              s.style.backgroundColor = '#ffffff';
-              s.style.color = '#ff2a2a';
-              s.style.fontWeight = '600';
-            } else {
-              s.style.backgroundColor = 'transparent';
-              s.style.color = 'transparent';
-            }
-          }
-        });
-        selection.removeAllRanges();
-        return;
-      }
+      penBlackBtn.classList.toggle('active-black', color === '#1e293b');
+      penRedBtn.classList.toggle('active-red', color === '#ff1e1e');
 
       document.execCommand('styleWithCSS', false, true);
       document.execCommand('foreColor', false, color);
@@ -474,10 +409,10 @@
 
     function attachPenListener(editableEl, defaultColor = null) {
       editableEl.addEventListener('focus', () => {
-        const targetColor = defaultColor || currentPenColor;
-        if (defaultColor) setPenColor(null, defaultColor);
+        const target = defaultColor || currentPenColor;
+        if (defaultColor) setPenColor(defaultColor);
         document.execCommand('styleWithCSS', false, true);
-        document.execCommand('foreColor', false, targetColor);
+        document.execCommand('foreColor', false, target);
       });
 
       editableEl.addEventListener('beforeinput', () => {
@@ -486,7 +421,7 @@
       });
     }
 
-    function createCardWrapper(title, extraButtonsHTML = '') {
+    function createCardWrapper(title, extraBtnHTML = '') {
       hideEmptyState();
       const card = document.createElement('div');
       card.className = 'note-card';
@@ -494,8 +429,8 @@
         <div class="card-header">
           <span>${title}</span>
           <div style="display:flex; gap:6px; align-items:center;">
-            ${extraButtonsHTML}
-            <button type="button" class="delete-btn" onclick="this.closest('.note-card').remove()">Eliminar</button>
+            ${extraBtnHTML}
+            <button class="delete-btn" onclick="this.closest('.note-card').remove()">Eliminar</button>
           </div>
         </div>
       `;
@@ -505,36 +440,36 @@
     }
 
     function addTextNote() {
-      const card = createCardWrapper('📝 Apunte de Texto (Elige ⚫ Negro o 🔴 Rojo abajo para escribir)');
+      const card = createCardWrapper('📝 Apunte de Texto (Selecciona texto para subrayar)');
       const editable = document.createElement('div');
       editable.className = 'editable-area';
       editable.contentEditable = true;
-      editable.setAttribute('data-placeholder', 'Empieza a escribir aquí...');
+      editable.setAttribute('data-placeholder', 'Escribe o pega aquí tus apuntes...');
       attachPenListener(editable);
       card.appendChild(editable);
       editable.focus();
     }
 
     function addQANote() {
-      const card = createCardWrapper('⚖️ Tarjeta Pregunta / Respuesta (Usa ⚫ Negro o 🔴 Rojo en cualquier lado)');
+      const card = createCardWrapper('⚖️ Tarjeta Pregunta / Respuesta (Tapa el lado derecho con la Tarjeta Roja)');
       const grid = document.createElement('div');
       grid.className = 'qa-grid';
       grid.innerHTML = `
         <div class="qa-box">
           <span class="qa-label">Pregunta / Concepto</span>
-          <div class="editable-area qa-q" contenteditable="true" data-placeholder="Escribe la pregunta..."></div>
+          <div class="editable-area qa-q" contenteditable="true" data-placeholder="Escribe aquí la pregunta..."></div>
         </div>
         <div class="qa-box">
           <span class="qa-label">Respuesta</span>
-          <div class="editable-area qa-answer" contenteditable="true" data-placeholder="Escribe la respuesta..."></div>
+          <div class="editable-area qa-answer" contenteditable="true" data-placeholder="Escribe aquí la respuesta..."></div>
         </div>
       `;
       card.appendChild(grid);
 
       const qBox = grid.querySelector('.qa-q');
       const aBox = grid.querySelector('.qa-answer');
-      attachPenListener(qBox, '#000000');
-      attachPenListener(aBox, '#ff2a2a');
+      attachPenListener(qBox, '#1e293b');
+      attachPenListener(aBox, '#ff1e1e');
       qBox.focus();
     }
 
@@ -565,18 +500,18 @@
       const file = event.target.files[0];
       if (!file) return;
 
-      const btnId = 'pdf-red-btn-' + Date.now();
-      const extraBtn = `<button type="button" id="${btnId}" style="padding:3px 8px; font-size:0.75rem; color:#dc2626; border-color:#fca5a5;">🔴 Todo el PDF a Rojo</button>`;
+      const btnId = 'pdf-red-' + Date.now();
+      const extraBtn = `<button id="${btnId}" style="padding:3px 8px; font-size:0.75rem; color:#dc2626; border-color:#fca5a5;">🔴 PDF a Rojo</button>`;
       const card = createCardWrapper(`📄 PDF: ${file.name}`, extraBtn);
 
       const toggleBtn = document.getElementById(btnId);
       toggleBtn.onclick = () => {
         card.classList.toggle('pdf-red-ink');
-        toggleBtn.innerText = card.classList.contains('pdf-red-ink') ? '⚫ Volver PDF a Negro' : '🔴 Todo el PDF a Rojo';
+        toggleBtn.innerText = card.classList.contains('pdf-red-ink') ? '⚫ PDF a Negro' : '🔴 PDF a Rojo';
       };
 
       const status = document.createElement('p');
-      status.innerText = 'Cargando páginas y texto del PDF...';
+      status.innerText = 'Cargando páginas del PDF...';
       card.appendChild(status);
 
       const arrayBuffer = await file.arrayBuffer();
@@ -585,46 +520,21 @@
 
       for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
         const page = await pdf.getPage(pageNum);
-        const scale = 1.4;
-        const viewport = page.getViewport({ scale });
-
-        const wrapper = document.createElement('div');
-        wrapper.className = 'pdf-page-wrapper';
-        wrapper.style.width = viewport.width + 'px';
-        wrapper.style.height = viewport.height + 'px';
-
+        const viewport = page.getViewport({ scale: 1.4 });
         const canvas = document.createElement('canvas');
         canvas.className = 'pdf-canvas';
         const context = canvas.getContext('2d');
         canvas.height = viewport.height;
         canvas.width = viewport.width;
 
-        await page.render({ canvasContext: context, viewport }).promise;
-        wrapper.appendChild(canvas);
-
-        const textLayerDiv = document.createElement('div');
-        textLayerDiv.className = 'pdf-text-layer';
-        const textContent = await page.getTextContent();
-
-        textContent.items.forEach((item) => {
-          const tx = pdfjsLib.Util.transform(viewport.transform, item.transform);
-          const span = document.createElement('span');
-          span.textContent = item.str;
-          const fontHeight = Math.hypot(tx[2], tx[3]);
-          span.style.left = tx[4] + 'px';
-          span.style.top = (tx[5] - fontHeight) + 'px';
-          span.style.fontSize = fontHeight + 'px';
-          textLayerDiv.appendChild(span);
-        });
-
-        wrapper.appendChild(textLayerDiv);
-        card.appendChild(wrapper);
+        await page.render({ canvasContext: context, viewport: viewport }).promise;
+        card.appendChild(canvas);
       }
       event.target.value = '';
     }
 
-    function highlightText(e, bgColor) {
-      if (e) e.preventDefault();
+    function highlightText(bgColor) {
+      event.preventDefault();
       const selection = window.getSelection();
       if (!selection.rangeCount || selection.isCollapsed) return;
 
@@ -632,15 +542,16 @@
       document.execCommand('hiliteColor', false, bgColor);
     }
 
-    function clearHighlight(e) {
-      if (e) e.preventDefault();
+    function clearHighlight() {
+      event.preventDefault();
       document.execCommand('styleWithCSS', false, true);
       document.execCommand('hiliteColor', false, 'transparent');
     }
 
     function toggleAkaSheet() {
-      const isOpen = akaSheet.classList.toggle('active-sheet');
-      toggleSheetBtn.classList.toggle('active', isOpen);
+      const isVisible = akaSheet.style.display === 'block';
+      akaSheet.style.display = isVisible ? 'none' : 'block';
+      toggleSheetBtn.classList.toggle('active', !isVisible);
     }
 
     function toggleSheetMode() {
