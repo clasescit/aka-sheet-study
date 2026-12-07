@@ -11,7 +11,7 @@
       --surface: #ffffff;
       --text: #0f172a;
       --border: #cbd5e1;
-      --aka-ink: #ff1e1e;
+      --aka-ink: #ff2a2a;
     }
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
@@ -170,9 +170,8 @@
       display: block;
     }
 
-    /* Respuesta inicia en tinta roja, pero puedes cambiar a negro o rojo mientras escribes */
     .qa-answer {
-      color: #ff1e1e;
+      color: #ff2a2a;
       font-weight: 600;
     }
 
@@ -216,7 +215,7 @@
     }
 
     .pdf-text-layer span::selection {
-      background: rgba(255, 30, 30, 0.35);
+      background: rgba(255, 42, 42, 0.35);
     }
 
     .note-card img {
@@ -256,7 +255,7 @@
     }
     .tool-group:last-child { border-right: none; padding-right: 0; }
 
-    /* Botones de Bolígrafo (Color de escritura activo) */
+    /* Botones de Bolígrafo */
     .pen-btn {
       background: #334155;
       border: 2px solid transparent;
@@ -274,9 +273,9 @@
     }
     .pen-btn.active-red {
       background: #7f1d1d;
-      border-color: #ff1e1e;
+      border-color: #ff2a2a;
       color: #fecaca;
-      box-shadow: 0 0 0 2px rgba(255, 30, 30, 0.45);
+      box-shadow: 0 0 0 2px rgba(255, 42, 42, 0.45);
     }
 
     .color-dot {
@@ -306,38 +305,43 @@
       box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.5);
     }
 
-    /* TARJETA ROJA JAPONESA */
+    /* TARJETA ROJA FLOTANTE VISIBLE Y FUNCIONAL */
     #akaSheet {
       position: fixed;
-      top: 140px;
+      top: 130px;
       left: 50%;
       transform: translateX(-50%);
       width: 440px;
       height: 240px;
-      background: #ff1e1e;
-      mix-blend-mode: lighten;
-      border: 3px solid #dc2626;
+      /* Lámina roja translúcida real: deja ver el texto negro y camufla el texto rojo */
+      background: rgba(255, 42, 42, 0.86);
+      backdrop-filter: saturate(180%) contrast(105%);
+      border: 3px solid #b91c1c;
       border-radius: 12px;
-      box-shadow: 0 12px 30px rgba(220, 38, 38, 0.25);
-      z-index: 100;
+      box-shadow: 0 14px 32px rgba(185, 28, 28, 0.35);
+      z-index: 9999;
       display: none;
       cursor: grab;
       resize: both;
       overflow: hidden;
     }
 
+    #akaSheet.active-sheet {
+      display: block !important;
+    }
+
     #akaSheet:active { cursor: grabbing; }
 
+    /* Modo opaco sólido (100% bloqueado) */
     #akaSheet.opaque-mode {
-      mix-blend-mode: normal;
-      background: #dc2626;
+      background: rgb(225, 29, 45);
     }
 
     .sheet-bar {
       background: #991b1b;
       color: white;
       font-size: 0.72rem;
-      padding: 4px 10px;
+      padding: 5px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -345,9 +349,9 @@
     }
 
     .sheet-controls button {
-      padding: 2px 6px;
+      padding: 2px 7px;
       font-size: 0.7rem;
-      background: rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.22);
       border: none;
       color: white;
     }
@@ -362,8 +366,8 @@
     </div>
 
     <div class="top-actions">
-      <button onclick="addTextNote()">+ Nota de Texto</button>
-      <button onclick="addQANote()">+ Pregunta | Respuesta</button>
+      <button type="button" onclick="addTextNote()">+ Nota de Texto</button>
+      <button type="button" onclick="addQANote()">+ Pregunta | Respuesta</button>
       
       <label class="file-btn">
         🖼️ Subir Imagen
@@ -375,7 +379,7 @@
         <input type="file" accept="application/pdf" onchange="handlePDF(event)">
       </label>
 
-      <button onclick="clearSession()" style="color:#dc2626;">Limpiar Sesión</button>
+      <button type="button" onclick="clearSession()" style="color:#dc2626;">Limpiar Sesión</button>
     </div>
   </header>
 
@@ -391,36 +395,38 @@
     <div class="sheet-bar" id="akaHeader">
       <span>🟥 Tarjeta Roja (Arrastra o estira ↘)</span>
       <div class="sheet-controls">
-        <button onclick="toggleSheetMode()" title="Cambiar entre filtro óptico y bloqueo sólido">Filtro / Sólido</button>
-        <button onclick="toggleAkaSheet()">✕</button>
+        <button type="button" onclick="toggleSheetMode()" title="Cambiar entre lámina translúcida y bloque sólido">Filtro / Sólido</button>
+        <button type="button" onclick="toggleAkaSheet()">✕</button>
       </div>
     </div>
   </div>
 
-  <!-- Barra inferior con selector de color de escritura + subrayado + Tarjeta Roja -->
+  <!-- Barra inferior -->
   <div class="bottom-toolbar">
     <div class="tool-group">
       <span style="font-size:0.78rem; color:#94a3b8;">Escribir en:</span>
-      <button id="penBlackBtn" class="pen-btn active-black" onmousedown="setPenColor('#000000')">⚫ Negro</button>
-      <button id="penRedBtn" class="pen-btn" onmousedown="setPenColor('#ff1e1e')">🔴 Rojo</button>
+      <button type="button" id="penBlackBtn" class="pen-btn active-black" onmousedown="setPenColor(event, '#000000')">⚫ Negro</button>
+      <button type="button" id="penRedBtn" class="pen-btn" onmousedown="setPenColor(event, '#ff2a2a')">🔴 Rojo</button>
     </div>
 
     <div class="tool-group">
       <span style="font-size:0.78rem; color:#94a3b8;">Subrayar:</span>
-      <button class="color-dot" style="background:#fef08a;" title="Amarillo" onmousedown="highlightText('#fef08a')"></button>
-      <button class="color-dot" style="background:#bbf7d0;" title="Verde" onmousedown="highlightText('#bbf7d0')"></button>
-      <button class="color-dot" style="background:#bfdbfe;" title="Azul" onmousedown="highlightText('#bfdbfe')"></button>
-      <button class="color-dot" style="background:#fbcfe8;" title="Rosa" onmousedown="highlightText('#fbcfe8')"></button>
-      <button class="btn-dark" style="padding:4px 8px; font-size:0.75rem;" onmousedown="clearHighlight()">Quitar</button>
+      <button type="button" class="color-dot" style="background:#fef08a;" title="Amarillo" onmousedown="highlightText(event, '#fef08a')"></button>
+      <button type="button" class="color-dot" style="background:#bbf7d0;" title="Verde" onmousedown="highlightText(event, '#bbf7d0')"></button>
+      <button type="button" class="color-dot" style="background:#bfdbfe;" title="Azul" onmousedown="highlightText(event, '#bfdbfe')"></button>
+      <button type="button" class="color-dot" style="background:#fbcfe8;" title="Rosa" onmousedown="highlightText(event, '#fbcfe8')"></button>
+      <button type="button" class="btn-dark" style="padding:4px 8px; font-size:0.75rem;" onmousedown="clearHighlight(event)">Quitar</button>
     </div>
 
     <div class="tool-group">
-      <button class="btn-red-sheet" id="toggleSheetBtn" onclick="toggleAkaSheet()">🟥 Tarjeta Roja</button>
+      <button type="button" class="btn-red-sheet" id="toggleSheetBtn" onclick="toggleAkaSheet()">🟥 Tarjeta Roja</button>
     </div>
   </div>
 
   <script>
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
 
     const workspace = document.getElementById('workspace');
     const emptyState = document.getElementById('emptyState');
@@ -435,24 +441,22 @@
       if (emptyState) emptyState.style.display = 'none';
     }
 
-    // Selector de color de bolígrafo (Negro o Rojo) para escribir o cambiar texto seleccionado
-    function setPenColor(color) {
-      if (event) event.preventDefault();
+    function setPenColor(e, color) {
+      if (e) e.preventDefault();
       currentPenColor = color;
 
       penBlackBtn.classList.toggle('active-black', color === '#000000');
-      penRedBtn.classList.toggle('active-red', color === '#ff1e1e');
+      penRedBtn.classList.toggle('active-red', color === '#ff2a2a');
 
       const selection = window.getSelection();
-      // Si el usuario seleccionó palabras en un PDF
       const anchorNode = selection?.anchorNode;
       const pdfSpan = anchorNode?.parentElement?.closest('.pdf-text-layer span');
       if (pdfSpan && !selection.isCollapsed) {
         document.querySelectorAll('.pdf-text-layer span').forEach(s => {
           if (selection.containsNode(s, true)) {
-            if (color === '#ff1e1e') {
+            if (color === '#ff2a2a') {
               s.style.backgroundColor = '#ffffff';
-              s.style.color = '#ff1e1e';
+              s.style.color = '#ff2a2a';
               s.style.fontWeight = '600';
             } else {
               s.style.backgroundColor = 'transparent';
@@ -464,16 +468,14 @@
         return;
       }
 
-      // Aplica al cursor actual (para lo próximo que escribas) o al texto que tengas seleccionado
       document.execCommand('styleWithCSS', false, true);
       document.execCommand('foreColor', false, color);
     }
 
-    // Asegura que al hacer clic o empezar a teclear en cualquier caja editable se respete el color elegido
     function attachPenListener(editableEl, defaultColor = null) {
       editableEl.addEventListener('focus', () => {
         const targetColor = defaultColor || currentPenColor;
-        if (defaultColor) setPenColor(defaultColor);
+        if (defaultColor) setPenColor(null, defaultColor);
         document.execCommand('styleWithCSS', false, true);
         document.execCommand('foreColor', false, targetColor);
       });
@@ -493,7 +495,7 @@
           <span>${title}</span>
           <div style="display:flex; gap:6px; align-items:center;">
             ${extraButtonsHTML}
-            <button class="delete-btn" onclick="this.closest('.note-card').remove()">Eliminar</button>
+            <button type="button" class="delete-btn" onclick="this.closest('.note-card').remove()">Eliminar</button>
           </div>
         </div>
       `;
@@ -532,7 +534,7 @@
       const qBox = grid.querySelector('.qa-q');
       const aBox = grid.querySelector('.qa-answer');
       attachPenListener(qBox, '#000000');
-      attachPenListener(aBox, '#ff1e1e');
+      attachPenListener(aBox, '#ff2a2a');
       qBox.focus();
     }
 
@@ -564,7 +566,7 @@
       if (!file) return;
 
       const btnId = 'pdf-red-btn-' + Date.now();
-      const extraBtn = `<button id="${btnId}" style="padding:3px 8px; font-size:0.75rem; color:#dc2626; border-color:#fca5a5;">🔴 Todo el PDF a Rojo</button>`;
+      const extraBtn = `<button type="button" id="${btnId}" style="padding:3px 8px; font-size:0.75rem; color:#dc2626; border-color:#fca5a5;">🔴 Todo el PDF a Rojo</button>`;
       const card = createCardWrapper(`📄 PDF: ${file.name}`, extraBtn);
 
       const toggleBtn = document.getElementById(btnId);
@@ -621,9 +623,8 @@
       event.target.value = '';
     }
 
-    // Subrayador de 4 colores (Amarillo, Verde, Azul, Rosa) sin borrar el color de la letra
-    function highlightText(bgColor) {
-      event.preventDefault();
+    function highlightText(e, bgColor) {
+      if (e) e.preventDefault();
       const selection = window.getSelection();
       if (!selection.rangeCount || selection.isCollapsed) return;
 
@@ -631,16 +632,15 @@
       document.execCommand('hiliteColor', false, bgColor);
     }
 
-    function clearHighlight() {
-      event.preventDefault();
+    function clearHighlight(e) {
+      if (e) e.preventDefault();
       document.execCommand('styleWithCSS', false, true);
       document.execCommand('hiliteColor', false, 'transparent');
     }
 
     function toggleAkaSheet() {
-      const isVisible = akaSheet.style.display === 'block';
-      akaSheet.style.display = isVisible ? 'none' : 'block';
-      toggleSheetBtn.classList.toggle('active', !isVisible);
+      const isOpen = akaSheet.classList.toggle('active-sheet');
+      toggleSheetBtn.classList.toggle('active', isOpen);
     }
 
     function toggleSheetMode() {
